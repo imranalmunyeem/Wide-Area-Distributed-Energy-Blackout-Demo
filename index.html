@@ -234,7 +234,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <h2>The Day the Lights Went Out</h2>
     <p>Across the region, tens of thousands of homes have <b>solar panels and batteries</b> that quietly help power the grid. They&rsquo;re all managed by <b>one third-party company&rsquo;s cloud service</b> on the internet &mdash; not by the network operator itself.</p>
     <p>This scenario explores what could happen if a hostile actor compromised that one service &mdash; without ever touching a single substation.</p>
-    <button class="bigbtn" id="tourbtn">&#128269;&nbsp; Tour the setup first</button>
+    <button class="bigbtn" id="apx-open">&#129513;&nbsp; Meet the parts first</button>
+<button class="bigbtn" id="tourbtn">&#128269;&nbsp; Tour the setup first</button>
     <button class="ghostbtn" id="startbtn">Skip to the attack &#9654;</button>
     <div class="small">Illustrative scenario &middot; dramatised for clarity</div>
   </div>
@@ -1790,6 +1791,132 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 
+})();
+</script>
+<!-- ===================== MEET THE PARTS (in-page visual explainer) ===================== -->
+<style>
+#apx-menu{position:fixed;left:18px;bottom:120px;z-index:9000;background:rgba(10,16,40,.85);color:#2fd27f;border:1px solid #2fd27f;border-radius:20px;padding:8px 14px;font:700 13px "Segoe UI",Arial;cursor:pointer}
+#apx-menu:hover{background:#2fd27f;color:#07122a}
+#apx-ov{position:fixed;inset:0;z-index:9500;display:none;background:radial-gradient(1200px 700px at 50% 25%,#0e1838,#05070f 75%);color:#eef2ff;font-family:"Segoe UI",Arial;flex-direction:column}
+#apx-ov.on{display:flex}
+#apx-ov .apx-top{display:flex;align-items:center;justify-content:space-between;padding:16px 26px 6px}
+#apx-ov h2{margin:0;font-size:24px;color:#2fd27f}
+#apx-ov .apx-x{background:#16203f;color:#eef2ff;border:1px solid #2b3d61;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer}
+#apx-ov .apx-x:hover{border-color:#2fd27f}
+#apx-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 20px}
+#apx-stage svg{width:min(1000px,94vw);height:auto;max-height:60vh}
+.apx-slide{display:none;width:100%;max-width:1040px;text-align:center}
+.apx-slide.on{display:block}
+.apx-cap{margin:10px auto 0;max-width:900px;font-size:17px;line-height:1.45;color:#eef2ff}
+.apx-cap b{color:#9df3c6}
+.apx-tag{display:inline-block;margin-bottom:8px;font:700 13px "Segoe UI";letter-spacing:1px;color:#2fd27f}
+#apx-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px 22px}
+#apx-bar button{background:#16203f;color:#eef2ff;border:1px solid #2b3d61;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer}
+#apx-bar button:hover{border-color:#2fd27f}
+#apx-bar .primary{background:#2fd27f;color:#07122a;border-color:#2fd27f;font-weight:700}
+#apx-bar .attack{background:#ff4d5e;color:#fff;border-color:#ff4d5e;font-weight:700}
+#apx-dots{display:flex;gap:7px}#apx-dots i{width:9px;height:9px;border-radius:50%;background:#33406a;display:inline-block;cursor:pointer}#apx-dots i.on{background:#2fd27f}
+</style>
+<button id="apx-menu">&#129513; Meet the parts</button>
+<div id="apx-ov">
+  <div class="apx-top"><h2>&#129513; Wide-Area DER Blackout — Meet the Parts</h2><button class="apx-x" id="apx-close">&#10005; Close</button></div>
+  <div id="apx-stage">
+    <!-- 1 -->
+    <div class="apx-slide on"><span class="apx-tag">① DER = HOME SOLAR + BATTERIES</span>
+      <svg viewBox="0 0 1000 380">
+        <line x1="60" y1="80" x2="940" y2="80" stroke="#35c4ff" stroke-width="5"/><text x="500" y="56" fill="#35c4ff" font-size="14" text-anchor="middle">the grid</text>
+        <g>
+        <g transform="translate(140,180)"><rect width="90" height="70" rx="6" fill="#2a3566"/><polygon points="0,170 45,-16 90,170" fill="#3a4680"/><rect x="18" y="-6" width="54" height="22" fill="#0a3d2a" stroke="#2fd27f"/><text x="45" y="48" font-size="18" text-anchor="middle">&#9728;&#65039;</text><text x="45" y="104" font-size="16" text-anchor="middle">&#128267;</text></g>
+        <g transform="translate(340,180)"><rect width="90" height="70" rx="6" fill="#2a3566"/><polygon points="0,170 45,-16 90,170" fill="#3a4680"/><rect x="18" y="-6" width="54" height="22" fill="#0a3d2a" stroke="#2fd27f"/><text x="45" y="48" font-size="18" text-anchor="middle">&#9728;&#65039;</text><text x="45" y="104" font-size="16" text-anchor="middle">&#128267;</text></g>
+        <g transform="translate(560,180)"><rect width="90" height="70" rx="6" fill="#2a3566"/><polygon points="0,170 45,-16 90,170" fill="#3a4680"/><rect x="18" y="-6" width="54" height="22" fill="#0a3d2a" stroke="#2fd27f"/><text x="45" y="48" font-size="18" text-anchor="middle">&#9728;&#65039;</text><text x="45" y="104" font-size="16" text-anchor="middle">&#128267;</text></g>
+        <g transform="translate(780,180)"><rect width="90" height="70" rx="6" fill="#2a3566"/><polygon points="0,170 45,-16 90,170" fill="#3a4680"/><rect x="18" y="-6" width="54" height="22" fill="#0a3d2a" stroke="#2fd27f"/><text x="45" y="48" font-size="18" text-anchor="middle">&#9728;&#65039;</text><text x="45" y="104" font-size="16" text-anchor="middle">&#128267;</text></g>
+        </g>
+        <g stroke="#2fd27f" stroke-width="3" opacity="0.8"><line x1="185" y1="164" x2="185" y2="84"/><line x1="385" y1="164" x2="385" y2="84"/><line x1="605" y1="164" x2="605" y2="84"/><line x1="825" y1="164" x2="825" y2="84"/></g>
+        <circle r="5" fill="#9df3c6"><animate attributeName="cy" from="164" to="84" dur="1.6s" repeatCount="indefinite"/><animate attributeName="cx" values="185" dur="1.6s" repeatCount="indefinite"/></circle>
+        <circle r="5" cx="605" fill="#9df3c6"><animate attributeName="cy" from="164" to="84" dur="1.6s" begin="0.6s" repeatCount="indefinite"/></circle>
+      </svg>
+      <div class="apx-cap"><b>DER = Distributed Energy Resources</b> — rooftop <b>solar panels</b> and home <b>batteries</b> on ordinary houses. One home is tiny, but <b>tens of thousands together add up to a power station</b> that feeds electricity back into the grid.</div>
+    </div>
+    <!-- 2 -->
+    <div class="apx-slide"><span class="apx-tag">② THE INVERTER — each home's brain</span>
+      <svg viewBox="0 0 1000 380">
+        <g transform="translate(360,110)"><rect width="110" height="90" rx="6" fill="#2a3566"/><polygon points="0,170 55,-20 110,170" fill="#3a4680"/><rect x="22" y="-8" width="66" height="26" fill="#0a3d2a" stroke="#2fd27f"/><text x="55" y="60" font-size="22" text-anchor="middle">&#9728;&#65039;</text></g>
+        <g transform="translate(520,150)"><rect width="150" height="100" rx="10" fill="#14203c" stroke="#2fd27f" stroke-width="2"/><text x="75" y="44" font-size="26" text-anchor="middle">&#9881;&#65039;</text><text x="75" y="76" fill="#9df3c6" font-size="13" text-anchor="middle" font-weight="700">grid-support</text><text x="75" y="94" fill="#9df3c6" font-size="13" text-anchor="middle" font-weight="700">settings</text></g>
+        <line x1="470" y1="170" x2="520" y2="200" stroke="#2fd27f" stroke-width="3"/>
+        <text x="595" y="300" fill="#9df3c6" font-size="16" text-anchor="middle" font-weight="700">settings decide how it reacts to the grid</text>
+      </svg>
+      <div class="apx-cap">Each home's <b>inverter</b> is its brain: it turns the panel/battery power into grid electricity and <b>follows built-in settings</b> that say how to react to the grid (e.g. "if voltage rises, ease off"). <b>Those settings are exactly what this attack poisons.</b></div>
+    </div>
+    <!-- 3 -->
+    <div class="apx-slide"><span class="apx-tag">③ THE AGGREGATOR CLOUD (on the internet)</span>
+      <svg viewBox="0 0 1000 380">
+        <g transform="translate(410,40)"><ellipse cx="90" cy="40" rx="110" ry="46" fill="#1a1230" stroke="#ff2fa0" stroke-width="2"/><text x="90" y="50" font-size="30" text-anchor="middle">&#9729;&#65039;</text></g>
+        <text x="500" y="150" fill="#ffd1e6" font-size="14" text-anchor="middle">third-party cloud &#8212; NOT the grid operator</text>
+        <g stroke="#ff2fa0" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"><line x1="500" y1="130" x2="200" y2="270"/><line x1="500" y1="130" x2="400" y2="270"/><line x1="500" y1="130" x2="600" y2="270"/><line x1="500" y1="130" x2="800" y2="270"/></g>
+        <g font-size="26">&#127968;<text x="180" y="300">&#127968;</text><text x="380" y="300">&#127968;</text><text x="580" y="300">&#127968;</text><text x="780" y="300">&#127968;</text></g>
+        <g><rect width="30" height="18" rx="4" fill="#ff2fa0"/><text x="15" y="13" font-size="10" fill="#07122a" text-anchor="middle" font-weight="700">cmd</text><animateMotion dur="2.4s" repeatCount="indefinite" path="M500,120 L400,262"/></g>
+      </svg>
+      <div class="apx-cap">All those home systems are managed remotely by <b>one third-party company's cloud service</b> on the internet (an "aggregator") — <b>not</b> the grid operator. From one place it can <b>command tens of thousands of inverters at once.</b></div>
+    </div>
+    <!-- 4 -->
+    <div class="apx-slide"><span class="apx-tag">④ HOW IT NORMALLY HELPS</span>
+      <svg viewBox="0 0 1000 380">
+        <g transform="translate(500,170)"><circle r="90" fill="none" stroke="#2b3d61" stroke-width="10"/><text x="0" y="-10" fill="#9df3c6" font-size="22" text-anchor="middle" font-weight="700">50 Hz</text><text x="0" y="16" fill="#9fb0d8" font-size="13" text-anchor="middle">grid frequency</text>
+          <line x1="0" y1="0" x2="0" y2="-78" stroke="#2fd27f" stroke-width="5"><animateTransform attributeName="transform" type="rotate" values="-18;16;-18" dur="2.4s" repeatCount="indefinite"/></line></g>
+        <text x="200" y="120" font-size="30">&#127968;</text><text x="200" y="150" fill="#9df3c6" font-size="13" text-anchor="middle">support</text>
+        <text x="800" y="120" font-size="30">&#127968;</text>
+        <g stroke="#2fd27f" stroke-width="3"><line x1="230" y1="150" x2="410" y2="170"/><line x1="800" y1="150" x2="590" y2="170"/></g>
+        <text x="500" y="330" fill="#9df3c6" font-size="16" text-anchor="middle">when the grid wobbles, the fleet pushes to keep it steady</text>
+      </svg>
+      <div class="apx-cap">The grid must hold a steady <b>50 Hz</b>. When it wobbles, the DER fleet <b>helps steady it</b> — adjusting to support voltage and frequency (the Volt-VAR and ride-through settings). <b>The grid now leans on the fleet behaving correctly.</b></div>
+    </div>
+    <!-- 5 -->
+    <div class="apx-slide"><span class="apx-tag">⑤ THE WEAK SPOT</span>
+      <svg viewBox="0 0 1000 380">
+        <g stroke="#6a7390" stroke-width="3" stroke-dasharray="10 8" fill="none"><rect x="430" y="90" width="520" height="220" rx="10"/></g>
+        <text x="690" y="70" fill="#9fb0d8" font-size="14" text-anchor="middle">the grid operator's fence</text>
+        <g transform="translate(120,150)"><ellipse cx="90" cy="40" rx="100" ry="42" fill="#1a1230" stroke="#ff2fa0" stroke-width="2"/><text x="90" y="50" font-size="26" text-anchor="middle">&#9729;&#65039;</text><text x="90" y="110" fill="#ff8fa3" font-size="14" text-anchor="middle" font-weight="700">aggregator cloud</text></g>
+        <text x="330" y="200" font-size="30">&#128275;</text>
+        <text x="690" y="210" font-size="30">&#127959;&#65039;</text><text x="690" y="250" fill="#9fb0d8" font-size="13" text-anchor="middle">the homes &amp; grid</text>
+        <text x="500" y="350" fill="#ffd1e6" font-size="16" text-anchor="middle">one cloud login = command over the whole fleet</text>
+      </svg>
+      <div class="apx-cap">Here's the catch: the cloud sits <b>outside the grid operator's fence, on the internet</b>. The operator can't see inside it — yet <b>one stolen login commands the entire fleet</b> that the grid depends on.</div>
+    </div>
+    <!-- 6 -->
+    <div class="apx-slide"><span class="apx-tag">⑥ NOW THE ATTACK</span>
+      <svg viewBox="0 0 1000 380">
+        <text x="120" y="110" font-size="34">&#128128;</text>
+        <g transform="translate(300,60)"><ellipse cx="90" cy="40" rx="100" ry="42" fill="#3a0f14" stroke="#ff4d5e" stroke-width="2"/><text x="90" y="50" font-size="26" text-anchor="middle">&#9729;&#65039;</text></g>
+        <line x1="160" y1="110" x2="300" y2="100" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="7 6"/>
+        <g stroke="#ff4d5e" stroke-width="2" stroke-dasharray="6 5"><line x1="390" y1="95" x2="250" y2="250"/><line x1="390" y1="95" x2="520" y2="250"/><line x1="390" y1="95" x2="760" y2="250"/></g>
+        <g font-size="26"><text x="230" y="280">&#127968;</text><text x="500" y="280">&#127968;</text><text x="740" y="280">&#127968;</text></g>
+        <g transform="translate(560,150)"><circle r="54" fill="none" stroke="#2b3d61" stroke-width="8"/><text x="0" y="6" fill="#ff4d5e" font-size="15" text-anchor="middle" font-weight="700">freq &#8595;</text><line x1="0" y1="0" x2="0" y2="-46" stroke="#ff4d5e" stroke-width="4" transform="rotate(42)"/></g>
+        <text x="500" y="350" fill="#ffd1e6" font-size="15" text-anchor="middle">poison the settings &#8594; fleet pushes the WRONG way &#8594; frequency falls &#8594; blackout</text>
+      </svg>
+      <div class="apx-cap">That's the cast. The attack: break into the <b>cloud</b>, quietly <b>poison the grid-support settings</b>, and lie in wait. On the next ordinary wobble, the <b>whole fleet reacts the wrong way at once</b> — pushing the grid further off balance until it <b>blacks out whole areas.</b> Ready to watch it?</div>
+    </div>
+  </div>
+  <div id="apx-bar">
+    <button id="apx-prev">&#9664; Prev</button>
+    <div id="apx-dots"></div>
+    <button class="primary" id="apx-next">Next &#9654;</button>
+    <button class="attack" id="apx-toattack">&#9654; Go to the attack</button>
+  </div>
+</div>
+<script>
+(function(){
+  var ov=document.getElementById('apx-ov'),slides=[].slice.call(ov.querySelectorAll('.apx-slide')),dots=document.getElementById('apx-dots'),i=0;
+  slides.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k);};dots.appendChild(d);});
+  function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i);});[].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===i);});document.getElementById('apx-next').textContent=(i===slides.length-1)?'Start over':'Next ▶';}
+  function open(){ov.classList.add('on');go(0);}
+  function close(){ov.classList.remove('on');}
+  var ob=document.getElementById('apx-open');if(ob)ob.addEventListener('click',open);
+  document.getElementById('apx-menu').addEventListener('click',open);
+  document.getElementById('apx-close').addEventListener('click',close);
+  document.getElementById('apx-toattack').addEventListener('click',close);
+  document.getElementById('apx-prev').addEventListener('click',function(){go(i-1);});
+  document.getElementById('apx-next').addEventListener('click',function(){go(i>=slides.length-1?0:i+1);});
+  go(0);
 })();
 </script>
 </body>
